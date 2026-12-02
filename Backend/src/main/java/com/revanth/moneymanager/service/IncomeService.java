@@ -52,13 +52,6 @@ public class IncomeService {
     }
 
     @Transactional(readOnly = true)
-    public List<IncomeDTO> getAllIncomesForCurrentUser() {
-        Long profileId = profileService.getCurrentProfile().getId();
-        return incomeRepository.findByProfileIdOrderByDateDesc(profileId)
-                .stream().map(this::toDTO).toList();
-    }
-
-    @Transactional(readOnly = true)
     public List<IncomeDTO> getCurrentMonthIncomesForCurrentUser() {
         Long profileId = profileService.getCurrentProfile().getId();
         LocalDate today = DateUtil.today();
